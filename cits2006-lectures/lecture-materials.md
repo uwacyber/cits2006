@@ -14,7 +14,7 @@ All deadlines are 11:59 pm AWST unless stated otherwise. If a Friday deadline fa
 | 2 | Applied cryptography | [Lab 1](../cits2006-labs/lab-1-hashing-and-blockchain.md) | Round 1 | |
 | 3 | Identity and access control | [Lab 3](../cits2006-labs/lab-3-access-control.md) | Round 2 | Project groups (Fri) |
 | 4 | Privacy and privacy-enhancing technologies | [Lab 2](../cits2006-labs/lab-2-privacy.md) | Round 3 | |
-| 5 | Governance, risk and baselines | Essential Eight activity | No workshop (public holiday) | Optional portfolio check-in (Fri) |
+| 5 | Governance, risk and baselines | [Essential Eight activity](../cits2006-labs/essential-eight-activity.md) | No workshop (public holiday) | Optional portfolio check-in (Fri) |
 | 6 | Network defence and hardening | [Lab 4](../cits2006-labs/lab-4-vulnerability-analysis.md) | **Lab Quiz 1** | |
 | 7 | Threat intelligence and hunting | Lab Quiz 1 interviews | Round 4 | Project Task 1 report and owner authorisation (Mon) |
 | – | Non-teaching week | | | |
