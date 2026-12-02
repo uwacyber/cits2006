@@ -1,0 +1,35 @@
+EV6  MICROSOFT OFFICE MACRO SETTINGS AND DEFENDER ATTACK SURFACE REDUCTION RULES
+Source: Group Policy results report for a standard user and for a finance user.
+All settings below are delivered as policies, so the Trust Center options appear
+greyed out to users and they cannot change them.
+
+-- GPO WB-Office-Security (all staff) -----------------------------------------------------
+Applies to: Word, Excel, PowerPoint, Access, Visio
+VBA Macro Notification Settings                       Disable all without notification
+Block macros from running in Office files from
+  the Internet                                        Enabled
+Macro Runtime Scan Scope                              Enable for all documents
+Trust access to the VBA project object model          Disabled
+Allow Trusted Locations on the network                Disabled
+Outlook: Security setting for macros                  Never warn, disable all
+
+-- GPO WB-Office-Finance-Macros (group Finance-Macros: 3 users) ---------------------------
+Applies to: Excel only
+VBA Macro Notification Settings                       Disable all with notification
+Block macros from running in Office files from
+  the Internet                                        Enabled (still applies)
+Business case: the payroll export workbook. Approved by the managing director;
+  reviewed every year; last reviewed 4 months ago.
+
+-- Antivirus ----------------------------------------------------------------------------
+Microsoft Defender Antivirus: real-time protection on, all 38 workstations
+Office macro scanning (AMSI): on, through Macro Runtime Scan Scope above
+
+-- Defender attack surface reduction (ASR) rules, all workstations ----------------------
+Block Win32 API calls from Office macros                        Audit
+Block all Office applications from creating child processes     Audit
+Block Office applications from injecting code into other
+  processes                                                     Not configured
+Block Office communication application from creating child
+  processes                                                     Not configured
+Block Adobe Reader from creating child processes                Not configured

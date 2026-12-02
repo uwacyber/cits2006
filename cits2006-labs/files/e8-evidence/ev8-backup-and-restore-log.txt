@@ -1,0 +1,42 @@
+EV8  BACKUP JOBS, REPOSITORY PERMISSIONS AND RESTORE TESTS
+
+-- Business continuity plan (extract) ------------------------------------------------
+Recovery point objective: 24 hours.  Recovery time objective: 8 hours.
+Retention: 90 days on site; 30 days off site.
+Accounting data: the plan relies on the cloud accounting vendor's daily backups
+(30-day point-in-time restore to any time, including 01:00; contract clause 9);
+ACCT-EXPORT below is an extra copy.
+
+-- Backup jobs (SRV-IMAGE and M365-CLOUD both capture the state at 01:00 each night) --
+Job          Covers                                                 Schedule  Last 90 runs
+SRV-IMAGE    DC01, DC02, FS01, WEB01: full images (data,            nightly   90 succeeded
+             applications, settings), plus the CAD vault database
+M365-CLOUD   Exchange Online mailboxes, OneDrive, SharePoint        nightly   89 succeeded,
+             (third-party cloud backup service)                               1 retried OK
+ACCT-EXPORT  monthly ledger and payroll export from the cloud       monthly   3 succeeded
+             accounting service, saved to FS01 (then in SRV-IMAGE)
+
+Off-site copy: nightly copy to an object store in another city, immutable for 30 days.
+
+-- Repository \\BKP01\repo (on-site backup server) permissions ------------------------
+Backup-Admins (adm-itc1, svc-backup)       Full control
+BUILTIN\Administrators (includes the       Full control (inherited from the server)
+  Domain Admins group)
+Domain Users                                No access
+The repository is not mapped as a drive and is not visible to standard users.
+Off-site object store and Microsoft 365 backup service: staff accounts have no access
+  and no self-service restore; only the IT contractor's backup administrator login can
+  restore or delete.
+
+-- Restore tests ---------------------------------------------------------------------
+Help desk restores (last quarter): 6 single-file restores for staff, all successful.
+
+Disaster recovery exercise (last quarter, run by the IT contractor, observed by the
+managing director):
+  Scenario:   file server and domain controllers lost
+  Restored:   DC01, FS01 and the CAD vault database from the same 01:00 restore point
+              into an isolated test network
+  Check:      two engineers signed in and opened three current projects from the
+              restored CAD vault; files matched the previous evening's versions
+  Result:     passed; total time 4 h 10 min (objective 8 h)
+  Follow-up:  write the restore steps into the runbook (done)

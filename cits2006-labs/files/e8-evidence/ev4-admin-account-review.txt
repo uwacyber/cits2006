@@ -1,0 +1,37 @@
+EV4  PRIVILEGED ACCOUNT REVIEW
+Run by the IT contractor this week; signed off by the managing director.
+All times are relative to the day of the review.
+
+-- Privileged accounts --------------------------------------------------------------
+Account     Used by                        Groups                         Granted         Last revalidated  Last sign-in  Enabled
+adm-itc1    IT contractor (lead)           Domain Admins, Backup-Admins   26 months ago   2 months ago      1 day ago     yes
+adm-itc2    IT contractor (second          Domain Admins                  14 months ago   never             71 days ago   yes
+            technician; left the contract
+            10 weeks ago)
+adm-om      Office manager                 Account Operators,             8 months ago    8 months ago      3 days ago    yes
+                                           Print Operators
+
+All adm- accounts are members of Privileged-Users. None has a mailbox.
+Each adm- account was created from a ticket approved by the managing director
+before the account existed (tickets T-0112, T-0388, T-0451 attached to the review).
+Each person also has a normal account for email, web and everyday work.
+
+-- Restrictions --------------------------------------------------------------------
+Web proxy:            internet access denied for Privileged-Users
+Conditional access:   CA05 blocks cloud apps, including email, for Privileged-Users (EV2)
+Admin environment:    each admin uses a dedicated admin virtual machine (ADM-VM01 to
+                      ADM-VM03) running on their own laptop. From the admin VM they
+                      connect directly to servers by RDP; there is no jump server.
+GPO WB-Tiering:       Privileged-Users: deny sign-in (local and RDP) on standard workstations
+                      Standard users: deny sign-in on ADM-VM01 to ADM-VM03
+
+-- Other credentials ---------------------------------------------------------------
+Workstation local administrator:  password set by LAPS, unique per device, changed every 30 days
+svc-backup (service account the backup software runs as; member of Backup-Admins):
+                                  interactive sign-in denied; no internet or email access
+                                  (the off-site copy uses a separate storage key);
+                                  password of 24 random characters, kept in the password vault
+Break-glass account:              none
+
+-- Logging -------------------------------------------------------------------------
+Privileged sign-ins and group changes: recorded in each server's local security log only

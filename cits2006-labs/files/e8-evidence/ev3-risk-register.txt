@@ -1,0 +1,24 @@
+EV3  RISK REGISTER (extract: the three entries the IT contractor flagged as relevant)
+Owner of all entries: managing director
+
+RR-02  Ransomware on the file server or CAD vault
+       Treatment:   Transfer. Cyber insurance policy covers incident response costs and
+                    business interruption (excess applies).
+       Decision:    Risk transferred. No further action.
+       Review:      at policy renewal
+
+RR-04  No MFA on the cloud accounting and payroll service
+       Background:  MFA needs the vendor's higher plan, about $9 per user per month more.
+                    Three finance users have accounts.
+       Compensating measures (as written by the office manager):
+                    - the three users have passwords of at least 14 characters
+                    - they only sign in from the office
+       Note added by the IT contractor: the service cannot restrict sign-in by
+                    location or IP address on the current plan.
+       Decision:    Risk accepted by the managing director.
+       Review:      at contract renewal (in about 9 months)
+
+RR-07  Server room has no fire suppression
+       Treatment:   Nightly backups with an off-site copy (see EV8).
+       Decision:    Risk accepted.
+       Review:      when the office lease is renewed

@@ -1,0 +1,33 @@
+EV5  APPLICATION CONTROL (AppLocker) POLICY SUMMARY AND DEPLOYMENT STATUS
+
+-- Policy WB-AppControl ------------------------------------------------------------
+Default action:   deny anything not allowed by a rule
+Allow rules:      %PROGRAMFILES%, and %WINDIR% except its user-writable subfolders
+                  (such as Windows\Temp and Windows\Tasks, which are excluded)
+                  publisher rules for 14 approved software vendors
+Not allowed:      user profiles (%USERPROFILE%, including AppData) and %TEMP%,
+                  except files signed by an approved publisher
+
+Rule collection        Covers                                           Setting
+Executable rules       .exe, .com                                       Enforce rules
+Windows Installer      .msi, .msp, .mst                                 Enforce rules
+Script rules           .ps1, .bat, .cmd, .vbs, .js                      Enforce rules
+Packaged app rules     .appx                                            Enforce rules
+DLL rules              .dll, .ocx                                       Not configured
+
+-- Deployment ----------------------------------------------------------------------
+GPO WB-AppControl-Enforce   linked to OU Workstations\Standard   29 devices
+GPO WB-AppControl-Audit     linked to OU Workstations\CAD          9 devices
+    All rule collections set to "Audit only" on the CAD workstations while the new
+    CAD version was tested. Created 7 months ago. No end date recorded.
+Servers (DC01, DC02, FS01, BKP01, WEB01): no application control
+
+-- Events, last 30 days ----------------------------------------------------------------
+Standard OU:  57 blocked executions (event 8004), all reviewed
+CAD OU:       412 "would have been blocked" events (event 8003), not reviewed
+              Most common: unsigned .exe files run from Downloads and AppData\Local\Temp
+
+-- Other ---------------------------------------------------------------------------
+Microsoft recommended block rules:  not imported
+Last full review of the rules:      when the previous IT provider created the policy,
+                                    3 years ago

@@ -1,0 +1,29 @@
+EV7  BROWSER HARDENING AND LOGGING SETTINGS (Group Policy summary, all workstations)
+
+-- Browsers installed (RMM software inventory, 38 workstations) -----------------------
+Microsoft Edge    38        Google Chrome    38        Any other browser    0
+Internet Explorer 11: no desktop app on Windows 11; Edge "IE mode": disabled by policy
+Java runtime: installed on 0 workstations
+
+-- GPO WB-Browser (Edge and Chrome; mandatory policies, not recommendations) ------------
+Ad-blocking extension                force-installed; users cannot disable or remove it
+Other extensions                     blocked unless on the approved list (5 extensions)
+SmartScreen / Safe Browsing          on; users cannot turn it off or bypass warnings
+Site settings, security settings     set by policy; greyed out for users
+Developer tools                      allowed
+
+-- DNS filtering (agent on every workstation, on and off the office network) ------
+Categories blocked: malware, phishing, advertising and tracking networks
+
+-- PDF reader --------------------------------------------------------------------
+Protected mode: on.  JavaScript in PDFs: on (needed for the council permit forms).
+
+-- PowerShell and process logging ---------------------------------------------------
+Audit process creation                                Success
+Include command line in process creation events      Not configured
+PowerShell module logging                             Not configured
+PowerShell script block logging                       Not configured
+PowerShell transcription                              Not configured
+.NET Framework 3.5                                   installed on the 9 CAD workstations
+
+Office child-process and other attack surface reduction rules: see EV6

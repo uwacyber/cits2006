@@ -1,0 +1,53 @@
+EV1  PATCH POLICY, SCAN SCHEDULE AND PATCH HISTORY
+Wirra Bend Engineering (fictional) - prepared by the IT contractor for this assessment
+
+-- IT policy, section 6 (extract) ------------------------------------------------
+6.1 Operating systems are patched by the RMM agent; firewall, VPN appliance, switch and
+    access point firmware is updated by the IT contractor through each vendor's console.
+    Internet-facing servers and devices: critical or exploited flaws within 48 hours,
+    everything else within 14 days. Workstations, internal servers and internal network
+    devices: within 30 days.
+6.2 Microsoft 365 Apps (including Outlook), Edge, Chrome, the PDF reader and the
+    antivirus product update automatically, with a 7-day deadline.
+6.3 All other applications, including the client portal on WEB01, are updated by the
+    IT contractor in the monthly maintenance window (first Saturday of each month),
+    within one month of release.
+
+-- Scanning ----------------------------------------------------------------------
+Asset discovery:   network sweep plus RMM inventory, weekly (Sunday 02:00)
+Scanner database:  plugin feed updated daily; last update yesterday 03:10
+EXT-DAILY   daily   external, unauthenticated
+            targets: VPN appliance, firewall, WEB01 (operating system and open services)
+            web application checks for the client portal: EXCLUDED (they broke the
+            client upload page)
+RMM-DAILY   daily   agent-based: missing operating system updates on every server
+INT-WEEKLY  weekly  internal, authenticated
+            targets: all workstations, admin VMs, servers, switches and access points;
+            operating system, firmware and installed applications, including the
+            client portal application on WEB01
+Unsupported software (from INT-WEEKLY): none found
+Asset changes this quarter: PLOT-01 (plotter PC whose operating system is no longer
+            supported by its vendor) retired, disconnected and wiped; replaced by
+            PLOT-02 (Windows 11, one of the 38 workstations)
+
+-- Patch history, last quarter ---------------------------------------------------
+Time to patch = from the vendor's release to installed on every affected asset.
+Exploit = a working exploit was public when the update was released.
+
+Ref | Asset or service             | Category              | Update                          | Severity  | Exploit | Time to patch
+P01 | VPN appliance                | OS: internet-facing   | firmware, advisory VPN-SA-14    | Critical  | yes     | 30 hours
+P02 | Firewall                     | OS: internet-facing   | firmware, advisory FW-SA-03     | Moderate  | no      | 11 days
+P03 | WEB01 (portal server)        | OS: internet-facing   | Windows Server cumulative       | Important | no      | 6 days
+P04 | DC01, DC02, BKP01            | OS: internal server   | Windows Server cumulative       | Critical  | no      | 8 days
+P05 | FS01 (file server)           | OS: internal server   | Windows Server cumulative       | Important | no      | 21 days
+P06 | Switches, access points      | OS: internal device   | firmware, advisory NET-SA-11    | Important | no      | 19 days
+P07 | Workstations, admin VMs (41) | OS: workstation       | Windows 11 cumulative           | Critical  | yes     | 12 days
+P08 | Workstations, admin VMs (41) | OS: workstation       | Windows 11 cumulative           | Important | no      | 26 days
+P09 | Client portal on WEB01       | App: online service   | portal advisory PORTAL-SA-07    | Critical  | yes     | 9 days
+P10 | Client portal on WEB01       | App: online service   | portal advisory PORTAL-SA-09    | Moderate  | no      | 23 days
+P11 | Microsoft Edge               | App: web browser      | stable channel security update  | High      | yes     | 2 days
+P12 | Google Chrome                | App: web browser      | stable channel security update  | Critical  | no      | 3 days
+P13 | Microsoft 365 Apps           | App: office suite     | monthly security update         | Important | no      | 6 days
+P14 | PDF reader                   | App: PDF software     | advisory PDF-SA-22              | Critical  | no      | 11 days
+P15 | Endpoint antivirus           | App: security product | engine update                   | Moderate  | no      | 1 day
+P16 | CAD application              | App: other            | service pack security fixes     | Important | no      | 41 days

@@ -1,0 +1,33 @@
+EV2  MULTI-FACTOR AUTHENTICATION CONFIGURATION (export summary)
+Tenant: wirrabend.example (Microsoft 365, Microsoft Entra ID)
+
+-- Conditional access policies -------------------------------------------------
+CA01  Require MFA: all users, all cloud apps              State: On   Exclusions: none
+CA02  Block legacy authentication: all users              State: On
+CA05  Block cloud apps for the Privileged-Users group     State: On   (see EV4)
+
+-- Authentication methods allowed ----------------------------------------------
+Microsoft Authenticator push with number matching    Enabled (all 40 staff registered)
+SMS / voice call                                     Disabled
+FIDO2 security keys / passkeys                       Disabled
+Windows Hello for Business                           Not deployed
+
+-- Other sign-ins ----------------------------------------------------------------
+VPN (remote staff)       RADIUS to an NPS server with the Entra MFA extension;
+                         MFA (push) required for every VPN sign-in
+Client portal on WEB01   Client accounts: authenticator-app code (TOTP) required
+                         for all 112 client accounts. No other client option offered.
+                         Staff accounts: single sign-on through Entra ID (CA01 applies)
+Windows sign-in          Workstations and servers: password only
+MFA event log            Entra sign-in log, kept 30 days; not forwarded anywhere
+
+-- Third-party online services (from the software register) ----------------------
+Service                        Data it holds                              MFA offered            MFA enforced
+Cloud accounting and payroll   payroll, staff bank details, tax file      Yes, on the vendor's   No - see risk
+                               numbers, supplier invoices                 higher plan            register RR-04
+Project-tracking service       task lists and due dates; no client        No                     No
+                               documents or personal information
+Courier booking service        delivery addresses for drawings            Yes                    Yes (app code)
+Microsoft 365 backup service   copies of all mail and files               Yes                    Yes (Entra sign-in,
+                                                                                                 CA01 applies)
+Off-site object store          encrypted server backups                   Yes                    Yes (app code)

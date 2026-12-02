@@ -1,0 +1,30 @@
+EV9  INTERVIEW NOTES (assessor's notes; each interview about 20 minutes)
+
+-- Managing director -------------------------------------------------------------------
+- "We're at least Maturity Level One across the board. Our IT contractor set it all up."
+- "We have cyber insurance, so ransomware is covered."
+- Signed the accounting exception (RR-04): the higher plan costs more per user, and
+  only three people use the service.
+- A prospective government client asks suppliers to self-assess against the Essential
+  Eight. Would like to report Maturity Level Two.
+- Watched the disaster recovery exercise last quarter: "It took about four hours."
+
+-- Office manager -------------------------------------------------------------------------
+- Only finance uses macros, for the payroll export workbook. Nobody else has asked.
+- Uses adm-om only on the admin VM, to set up new starters and printers.
+- When staff delete a file by mistake, logs a ticket and the IT contractor restores it.
+- Finance staff sign in to the accounting service with long passwords, and "only
+  from the office, as far as I know".
+
+-- IT contractor (lead) -------------------------------------------------------------------
+- "Application control is enforced across the fleet. The CAD team had problems during
+  the upgrade, but that's sorted now."
+- Client portal: "The vendor's updates sometimes break the upload page, so we test
+  them and install them in the monthly window, like everything else."
+- "The standard says MFA where available. The accounting system is covered by the
+  risk register."
+- adm-itc2 belongs to a technician who left the contract: "I keep it in case they come
+  back for the busy season."
+- The attack surface reduction rules have been in audit mode "since we turned them on,
+  to check for false positives". No date set to move them to block mode.
+- Browser and macro settings are pushed by Group Policy; users "can't touch them".
