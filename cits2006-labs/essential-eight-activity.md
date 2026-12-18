@@ -19,7 +19,42 @@ Week 5 has no Friday workshop (it is a public holiday), so this activity is the 
 
 **Work in pairs or threes.** Split the evidence between you to read, but decide every rating together.
 
-**Timing.** About 100 minutes in all. Tasks 1 and 2 take about 75 minutes, including 10 minutes to read the scenario and the requirements card and a 10-minute class debrief. Task 3 takes about 25 minutes.
+**Timing.** Read [What the levels feel like](#what-the-levels-feel-like) before the lab. In the lab, about 100 minutes in all. Tasks 1 and 2 take about 75 minutes, including 10 minutes to read the scenario and the requirements card and a 10-minute class debrief. Task 3 takes about 25 minutes.
+
+## What the levels feel like
+
+Read this before the lab. A maturity level is a list of requirements, but each one changes someone's working day. The tables follow three people through ML0 to ML3. Each column includes everything to its left unless it says otherwise. ML0 shows a firm that meets almost nothing at ML1; one unmet ML1 requirement is also ML0. Examples in brackets illustrate a requirement; ASD doesn't name products.
+
+### A staff member
+
+| | ML0 | ML1 | ML2 | ML3 |
+|---|---|---|---|---|
+| **Signing in** | A password, everywhere | MFA for email, cloud and other online services that hold the firm's data (an authenticator app is enough); a password for the laptop | Phishing-resistant MFA (a passkey or security key) for online services and to sign in to work systems | Phishing-resistant MFA for data repositories too (file shares, databases) |
+| **Running software** | Installs and runs anything | Can't run programs from Downloads or other user folders; new software goes through IT | The approved-only rule covers every folder, not just user folders | Unapproved drivers are blocked too |
+| **Office, PDFs and the web** | Macros in emailed files run; web ads load; browser settings are the user's | Macros off unless the job needs them; macros in internet files blocked; no web ads or Java; browser security settings locked | Office and PDF readers can't start other programs; embedded OLE packages don't open; Office and PDF security settings locked | Only vetted macros run (signed by a trusted publisher, in a Trusted Location, or sandboxed); PowerShell is restricted (Constrained Language Mode), which developers and power users notice |
+| **Updates** | When someone gets to it | Browser, Office, email and PDF updates within 2 weeks | Every other application updated within a month | Critical or exploited flaws in the browser, Office, email and PDF apps and in the laptop's operating system fixed within 48 hours: a restart can be asked for any day |
+| **Backups** | Can open, change or delete the backup share | Can't see colleagues' backups or change any backup | As ML1 | Can't open even their own backups: a restore is a request to IT |
+
+### An administrator
+
+| | ML0 | ML1 | ML2 | ML3 |
+|---|---|---|---|---|
+| **Accounts** | One account for email, web and admin work | A separate admin account used only for admin work, with no email or web; access checked when first requested | Admin sign-in needs phishing-resistant MFA; admin access lapses after 12 months unless revalidated, and after 45 days unused | Rights only for what the duty needs, granted just in time for a task and then removed |
+| **Where admin work happens** | On the everyday laptop | In a separate admin environment (a separate device or virtual machine) | Through jump servers; the admin environment can't be a virtual machine inside the everyday desktop | From a Secure Admin Workstation; admin accounts can't sign in to everyday desktops, and everyday accounts can't sign in to admin environments |
+| **Passwords and credentials** | The same local administrator password on every machine | No ML1 requirement: a shared local administrator password can survive ML1 | Break-glass, local administrator and service account passwords long, unique, unpredictable and managed | Credential protection turned on (Credential Guard, LSA protection, memory integrity) |
+| **Being watched** | Admin actions aren't recorded | No ML1 logging requirement | Admin sign-ins and changes to admin accounts and groups centrally logged, and the logs protected from change | As ML2, with logs from every server and workstation analysed promptly |
+
+### The IT and security team
+
+| | ML0 | ML1 | ML2 | ML3 |
+|---|---|---|---|---|
+| **Knowing what's there** | No inventory | Automated asset discovery at least fortnightly; vulnerability scans daily for online services and internet-facing systems, weekly for office, browser, email, PDF and security products, fortnightly for other operating systems | Other applications scanned fortnightly | Drivers and firmware scanned fortnightly |
+| **Patching** | When something breaks | Online services and internet-facing systems within 48 hours if critical or exploited, else 2 weeks; office and browser products within 2 weeks; workstation operating systems within a month; unsupported products removed | Other applications within a month | 48 hours for critical or exploited flaws in office and browser products, every operating system, drivers and firmware; operating systems on the latest or previous release |
+| **Approving and checking** | Says yes to requests | Validates admin access requests; writes application control rules; decides who needs macros | Revalidates admin access yearly; reviews application control rules at least yearly; runs Microsoft's blocklist | Vets and signs macros; reviews trusted publishers yearly; grants just-in-time admin rights |
+| **Watching and responding** | Hears about incidents from users | No logging requirement | Centrally logs MFA, admin, application control, PowerShell and command-line events; analyses internet-facing server logs; reports incidents to the CISO and to ASD; runs the incident response plan | Analyses logs from every workstation and server promptly: in practice, a security operations function |
+| **Backups** | Backups run but are never restored | Backups by business criticality, kept securely, restorable to a common point in time, and the restore tested in disaster recovery exercises | Other admins can't open or delete backups either | Not even backup administrators can change or delete a backup during its retention period |
+
+Read across a row and the pattern shows: each level costs the staff member some convenience and the team more work, and takes away an easy path for an attacker. Higher levels need people and time, not only products.
 
 ## The scenario
 
@@ -249,6 +284,7 @@ Portfolio activities E1 and B8 use the same method on your own devices, or (with
 ## Summary
 
 - A maturity level is all or nothing: one requirement that is not met stops it.
+- Each level changes how people work: how they sign in, what they can run, and what the IT and security team does every week.
 - Configured is not the same as effective. Check what is enforced, and where.
 - A risk acceptance records a decision. It doesn't reduce the risk.
 - Timeframes depend on the asset, the severity, the exploit status and the level. Read them exactly.
