@@ -1,23 +1,25 @@
-# Week 5: Essential Eight Assessment
+# Week 5: Essential Eight and ASD Essentials
 
 ## Introduction
 
-The Essential Eight is the Australian Signals Directorate's (ASD's) baseline of eight mitigation strategies. Each strategy has maturity levels:
+The Essential Eight is the Australian Signals Directorate's (ASD's) baseline of eight mitigation strategies. **ASD is replacing it with ASD Essentials**, a framework of outcomes with chapters for enterprise IT, operational technology and cloud. ASD will advise on the transition timeline "in due course". Until then the Essential Eight stays current: ASD advises organisations to continue their uplift programs, and existing obligations (for example, the Commonwealth's Protective Security Policy Framework requires its agencies to reach Maturity Level 2) and supplier assessments still use it. An assessor needs both: the Essential Eight for what is asked today, and ASD Essentials for what replaces it.
+
+Each Essential Eight strategy has maturity levels:
 - **ML1** resists opportunistic attackers using commodity tools;
 - **ML2** resists attackers who invest more effort, for example phishing, bypassing weak MFA and hunting for privileged accounts;
 - **ML3** resists adaptive attackers;
 - **ML0** means ML1 is not met.
 
-In this activity you are the assessor. You'll read an evidence pack from a small firm, decide the maturity level each strategy has actually reached, and recommend what to fix first. You will:
+In this activity you are the assessor. You'll read an evidence pack from a small firm, decide the maturity level each strategy has actually reached, recommend what to fix first, and then rate the same evidence through ASD Essentials. You will:
 1. rate each of the eight strategies at ML0, ML1 or ML2, citing the evidence and the requirement (Task 1);
 2. give the overall picture and the top three fixes (Task 2);
-3. optionally, look at the same evidence through ASD Essentials, the Essential Eight's announced successor (Task 3).
+3. rate the same evidence through ASD Essentials, and find where the two frameworks disagree (Task 3).
 
 Week 5 has no Friday workshop (it is a public holiday), so this activity is the week's hands-on work. It isn't marked, but week 5 content is in scope for [Lab Quiz 1](../cits2006-assessments/in-class-assessments.md).
 
 **Work in pairs or threes.** Split the evidence between you to read, but decide every rating together.
 
-**Timing.** Tasks 1 and 2 take about 75 minutes, including 10 minutes to read the scenario and the requirements card and a 10-minute class debrief. Task 3 is an optional extension of about 25 minutes, for groups that finish early or want to continue at home.
+**Timing.** About 100 minutes in all. Tasks 1 and 2 take about 75 minutes, including 10 minutes to read the scenario and the requirements card and a 10-minute class debrief. Task 3 takes about 25 minutes.
 
 ## The scenario
 
@@ -29,7 +31,7 @@ Wirra Bend Engineering is a fictional 40-person structural engineering firm with
 
 An external IT contractor runs IT. The office manager does day-to-day user and printer set-up.
 
-A prospective government client asks its suppliers to self-assess against the Essential Eight. The managing director believes the firm is "at least Maturity Level One across the board" and has asked you to check before anything is signed. **ML3 is out of scope**: assess ML1 and ML2 only.
+A prospective government client asks its suppliers to self-assess against the Essential Eight. The managing director believes the firm is "at least Maturity Level One across the board" and has asked you to check before anything is signed. They have also heard that the Essential Eight is being replaced, and want to know whether the work will be wasted. **ML3 is out of scope**: assess ML1 and ML2 only.
 
 ## Setup
 
@@ -219,21 +221,24 @@ About 15 minutes.
 
 Write the priorities for the managing director: plain language, one short paragraph each. Then compare your three with another group's and resolve any difference.
 
-## Task 3 (optional): The same evidence through ASD Essentials
+## Task 3: The same evidence through ASD Essentials
 
-About 25 minutes. ASD has published ASD Essentials as the successor to the Essential Eight. The Essential Eight is still current: ASD advises organisations to continue their current uplift programs, and existing obligations and assessments still use its maturity levels. ASD Essentials has chapters for enterprise IT, operational technology and cloud. The enterprise IT chapter has eight domains:
-- two capability domains that apply in every phase: **Governance and culture**, and **Visibility and response**;
+About 25 minutes. ASD Essentials replaces the Essential Eight's fixed controls with outcomes. Each chapter has **principles** (the outcomes), **actions** that achieve them, and **domains** that say where the actions apply. The enterprise IT chapter has eight domains:
+- two capability domains, which apply in every phase:
+  - **Governance and culture**: policies, risk management, roles and security culture;
+  - **Visibility and response**: detecting, analysing and responding to cyber security events and incidents;
 - six technical domains in three priority phases:
-  - phase 1: **Boundary services** and **Identity services**;
-  - phase 2: **Critical processes and services** and **Privileged environments**;
-  - phase 3: **Business systems** and **User devices**.
+  - phase 1: **Boundary services** (gateways at network boundaries, including internet-facing services and edge devices) and **Identity services** (directories, authentication and authorisation services, credential stores);
+  - phase 2: **Critical processes and services** (the core processes and services the organisation exists to deliver) and **Privileged environments** (the systems, services and accounts used for privileged and administrative work);
+  - phase 3: **Business systems** (systems that support day-to-day operations) and **User devices** (workstations and other endpoints people use).
 
-The phases set the order of work; they are not a rating. Each domain is assessed on four tiers: not assessed, not effective, partially effective and fully effective. There are no target maturity levels, and ASD states that maturity ratings "do not automatically translate into effectiveness ratings".
+The phases set the order of work; they are not a rating. Each action is rated in each domain on four tiers: not assessed, not effective, partially effective and fully effective. A principle takes the **lowest** rating among its actions, so, as with a maturity level, one weak action holds it down. There are no target maturity levels, and ASD states that maturity ratings "do not automatically translate into effectiveness ratings". The evidence carries over; the rating is made afresh.
 
 1. Map each evidence item (EV1–EV9) to one or more domains.
-2. Give each domain a tier, with a one-line reason. Where the pack has no evidence for a domain, say "not assessed" rather than guess.
+2. Give each domain a tier, with a one-line reason. (ASD rates each action in each domain; one tier per domain is a first pass.) Where the pack has no evidence for a domain, say "not assessed" rather than guess.
 3. Find at least two places where a Task 1 rating does not translate: for example, a strategy at ML2 whose domain is not fully effective, or a strategy at ML0 whose domain is partially effective.
 4. Does the phase order change your top three from Task 2? Why or why not?
+5. The managing director asks whether the Essential Eight work will be wasted. Reply in two or three sentences.
 
 The domain descriptions are in *ASD Essentials for enterprise IT* and *Transitioning from the Essential Eight*, on [cyber.gov.au](https://www.cyber.gov.au/essentials).
 
@@ -248,9 +253,12 @@ Portfolio activities E1 and B8 use the same method on your own devices, or (with
 - A risk acceptance records a decision. It doesn't reduce the risk.
 - Timeframes depend on the asset, the severity, the exploit status and the level. Read them exactly.
 - A profile across the eight strategies tells an organisation more than one number.
+- ASD is replacing the Essential Eight with ASD Essentials. Until ASD sets the timeline, the Essential Eight is what obligations ask for.
+- ASD Essentials rates outcomes in each domain. A maturity level doesn't convert into an effectiveness rating, but the evidence behind it carries over.
 
 ## References
 
 - ASD, [Essential Eight Maturity Model (November 2023)](https://www.cyber.gov.au/sites/default/files/2025-03/Essential%20Eight%20maturity%20model%20%28November%202023%29.pdf).
 - ASD, [Essential Eight Assessment Process Guide](https://www.cyber.gov.au/sites/default/files/2025-03/Essential%20Eight%20assessment%20process%20guide%20%28October%202024%29.pdf).
 - ASD, [ASD Essentials](https://www.cyber.gov.au/essentials): *ASD Essentials for enterprise IT* and *Transitioning from the Essential Eight*.
+- ASD, [ASD Essentials: frequently asked questions](https://www.cyber.gov.au/essentials/publication/frequently-asked-questions).
